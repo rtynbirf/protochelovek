@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Независимая проверка итогового документа (не использует данные сборщика)."""
-import re
+import os, re
 
-OUT = '/home/z/my-project/download/Проточеловек_полная_линейная_цепь.txt'
-UP = '/home/z/my-project/upload/'
+ROOT = os.environ.get('PROTOHUMAN_ROOT', '/home/z/my-project')
+OUT = os.path.join(ROOT, 'download', 'Проточеловек_полная_линейная_цепь.txt')
+UP = os.path.join(ROOT, 'upload') + os.sep
 doc = open(OUT, encoding='utf-8').read().splitlines()
 m = open(UP + 'Проточеловек.txt', encoding='utf-8').read().splitlines()
 a = open(UP + 'ADD_Проточеловек.txt', encoding='utf-8').read().splitlines()
