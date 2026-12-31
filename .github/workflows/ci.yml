@@ -46,5 +46,35 @@ jobs:
               raise SystemExit("\n".join(errors))
           print("HASHES_PASS")
           PY
+      - name: Verify repository passport (MANIFEST.json + SHA256SUMS.txt)
+        run: python3 скрипты/verify_passport.py
+      - name: Read back published passport at the exact SHA
+        env:
+          PASSPORT_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, sys, urllib.request
+          from pathlib import Path
+          sha = os.environ["PASSPORT_SHA"]
+          base = "https://raw.githubusercontent.com/rtynbirf/protochelovek/{}/".format(sha)
+          ok = True
+          for name in ("MANIFEST.json", "SHA256SUMS.txt"):
+              with urllib.request.urlopen(base + name, timeout=60) as r:
+                  published = r.read()
+              local = Path(name).read_bytes()
+              same = published == local
+              ok &= same
+              print("{}: raw@{} == checkout: {} (sha256 {})".format(
+                  name, sha[:12], same, hashlib.sha256(local).hexdigest()))
+          sys.exit(0 if ok else 1)
+          PY
       - name: Run corpus, verifier, link-audit and lost-fragment tests
         run: python -m pytest -q
+      - name: Fail on untracked generated artifacts
+        run: |
+          untracked=$(git ls-files --others --exclude-standard)
+          if [ -n "$untracked" ]; then
+            echo "неотслеживаемые артефакты после прогона:"
+            echo "$untracked"
+            exit 1
+          fi
