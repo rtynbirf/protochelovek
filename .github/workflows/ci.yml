@@ -43,7 +43,7 @@ jobs:
               if actual != expected:
                   errors.append(f"{relative.strip()}: expected {expected}, actual {actual}")
           if errors:
-              raise SystemExit("\\n".join(errors))
+              raise SystemExit("\n".join(errors))
           print("HASHES_PASS")
           PY
       - name: Run corpus, verifier, link-audit and lost-fragment tests
