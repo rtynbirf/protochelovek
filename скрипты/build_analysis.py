@@ -1,14 +1,17 @@
 # -*- coding: utf-8 -*-
 """Сборка аналитического документа из трёх частей + контроль качества."""
+import os
 import re
 import sys
+from pathlib import Path
 
-sys.path.insert(0, "/home/z/my-project/scripts")
+ROOT = Path(os.environ.get("PROTOHUMAN_ROOT", "/home/z/my-project"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from anal_part_a import TEXT_A
 from anal_part_b import TEXT_B
 from anal_part_c import TEXT_C
 
-OUT = "/home/z/my-project/download/Проточеловек_единая_система_и_мастер-цепь.txt"
+OUT = ROOT / "download" / "Проточеловек_единая_система_и_мастер-цепь.txt"
 
 doc = TEXT_A + TEXT_B + TEXT_C
 # нормализуем тройные пустые строки
