@@ -39,7 +39,10 @@ HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
 def git_lines(root: Path, *args: str) -> list:
-    out = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    # core.quotepath=off: без него git экранирует не-ASCII пути (кавычки +
+    # восьмеричные \320\...) и файл «ОТЧЁТ.md» ищется под литералом-экраном
+    out = subprocess.run(["git", "-C", str(root), "-c", "core.quotepath=off", *args],
+                         capture_output=True, text=True)
     if out.returncode != 0:
         raise SystemExit("git {} не удался в {}: {}".format(" ".join(args), root, out.stderr.strip()))
     return [line for line in out.stdout.splitlines() if line.strip()]

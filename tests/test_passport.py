@@ -17,7 +17,9 @@ EXCLUDED = {"MANIFEST.json", "SHA256SUMS.txt"}
 
 
 def git(root: Path, *args: str) -> str:
-    out = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    # core.quotepath=off — как в скриптах паспорта: не-ASCII пути без экранирования
+    out = subprocess.run(["git", "-C", str(root), "-c", "core.quotepath=off", *args],
+                         capture_output=True, text=True)
     assert out.returncode == 0, out.stderr
     return out.stdout
 
