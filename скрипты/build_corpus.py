@@ -4,11 +4,12 @@
 карта цепи звеньев 1..80 -> отсортированный корпус 1:1 -> реестр снятых
 дубликатов -> приложение (снятый блок-дубль) -> контроль полноты.
 """
-import re, sys
+import os, re, sys
 from collections import Counter
 
-UP = '/home/z/my-project/upload/'
-OUT = '/home/z/my-project/download/Проточеловек_полная_линейная_цепь.txt'
+ROOT = os.environ.get('PROTOHUMAN_ROOT', '/home/z/my-project')
+UP = os.path.join(ROOT, 'upload') + os.sep
+OUT = os.path.join(ROOT, 'download', 'Проточеловек_полная_линейная_цепь.txt')
 FILES = {'M': ('Проточеловек.txt', UP + 'Проточеловек.txt'),
          'A': ('ADD_Проточеловек.txt', UP + 'ADD_Проточеловек.txt')}
 TXT = {k: open(p, encoding='utf-8').read().splitlines() for k, p in

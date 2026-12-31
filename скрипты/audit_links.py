@@ -6,10 +6,10 @@
 (3) отсутствие осиротевших З, (4) наличие содержательных ключей каждого З
 в его корпусных блоках, (5) валидность строковых диапазонов карты.
 """
-import re
+import os, re
 from pathlib import Path
 
-ROOT = Path("/home/z/my-project")
+ROOT = Path(os.environ.get('PROTOHUMAN_ROOT', '/home/z/my-project'))
 CHAIN = (ROOT / "download" / "Проточеловек_полная_линейная_цепь.txt").read_text(encoding="utf-8").splitlines()
 UP = (ROOT / "upload" / "Проточеловек.txt").read_text(encoding="utf-8").splitlines()
 ADD = (ROOT / "upload" / "ADD_Проточеловек.txt").read_text(encoding="utf-8").splitlines()

@@ -8,10 +8,10 @@
 Вспомогательная зона D: ADD-файл и вся цепь (классификация упоминаний по координатам).
 Цели: заголовки VI.2–IX.4.5, X.2.1, X.2.9, X.2.10, X.3.3.
 """
-import re
+import os, re
 from pathlib import Path
 
-ROOT = Path("/home/z/my-project")
+ROOT = Path(os.environ.get('PROTOHUMAN_ROOT', '/home/z/my-project'))
 CHAIN = (ROOT / "download" / "Проточеловек_полная_линейная_цепь.txt").read_text(encoding="utf-8").splitlines()
 UPLOAD = (ROOT / "upload" / "Проточеловек.txt").read_text(encoding="utf-8").splitlines()
 ADD = (ROOT / "upload" / "ADD_Проточеловек.txt").read_text(encoding="utf-8").splitlines()
