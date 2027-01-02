@@ -2,8 +2,8 @@
   "schema": "protochelovek-passport/1",
   "repository": "rtynbirf/protochelovek",
   "default_branch": "main",
-  "source_sha": "ae9311a92f2ed99095566cd4a3cd88a3ca5c8104",
-  "generated_at": "2026-12-31T18:40:34Z",
+  "source_sha": "db8c944da45efe1827dc01115a16f7cd319e4723",
+  "generated_at": "2027-01-02T19:52:53Z",
   "hash_algorithm": "sha256",
   "exclusions": {
     "files": [
@@ -86,8 +86,8 @@
     {
       "path": "hologram.json",
       "type": "file",
-      "size": 11745,
-      "sha256": "e9dc46108ef1b0d27fd775bd5af4440d55c0519a99753a1b68ba915303491899"
+      "size": 12212,
+      "sha256": "499fe4fe367c1a93d4756bec3141fccea9072e262dcb77fb3674ffc6288ca167"
     },
     {
       "path": "push_to_github.bat",
@@ -116,8 +116,14 @@
     {
       "path": "revo-page.svg",
       "type": "file",
-      "size": 2783,
-      "sha256": "a455620983f53ef8c6485212e7b297a0605170a88bad6ba37347f0596cc77cb9"
+      "size": 27622,
+      "sha256": "ef62b39208ce45d9b8fa92abc02f09882cc1601b3bf2ee9ecb136b1e31cc4f53"
+    },
+    {
+      "path": "revo_autopilot.py",
+      "type": "file",
+      "size": 23559,
+      "sha256": "795e26ca6ddf3df07913b4376ef522ddb07770e39368a403355c30598ee661fe"
     },
     {
       "path": "tests/test_minimal.py",
